@@ -1,39 +1,31 @@
 # christmas-tree-v17.6
 
-一棵用 Canvas 点亮的 3D 粒子圣诞树，纯前端、单文件、零依赖。
+圣诞树单页项目，包含两个版本。
 
-![preview](https://img.shields.io/badge/Merry-Christmas-b31b1b)
+## 页面
 
-## 效果
+| 文件 | 地址 | 说明 |
+| --- | --- | --- |
+| `index.html` | `/` | 豪华版 · Three.js + MediaPipe 手势控制，内置 5 首圣诞曲目，支持上传照片与音乐 |
+| `simple.html` | `/simple.html` | 纯 Canvas 粒子版 · 零依赖，拖动旋转 / 滚轮缩放 / 双击换色 |
 
-- 四条螺旋灯带 + 针叶粒子 + 大颗挂饰，围绕 Y 轴自转并带透视
-- 顶部五角星呼吸发光，飘雪分远近两层
-- 极光 / 暖金 / 冰蓝三套配色
+## 豪华版功能
 
-## 交互
-
-| 操作 | 效果 |
-| --- | --- |
-| 拖动 | 旋转圣诞树（左右转、上下俯仰） |
-| 滚轮 | 缩放 |
-| 双击 | 切换配色 |
+- 手势：张开手掌散开、握拳聚合、捏合抓照片、移动手旋转视角（需允许摄像头权限）
+- 键盘：空格聚合 / Z 散开 / X 抓照片 / 方向键旋转
+- 照片：上传后以宝丽来风格挂在树上
+- 音乐：内置铃儿响叮当 / 平安夜 / 祝你圣诞快乐 / 装饰大厅 / 圣诞树哦圣诞树，Web Audio 实时合成，也可上传自己的音乐
+- 场景：粒子密度、雪花、祝福语、字体、配色可调；桌面与手机自适应
 
 ## 本地运行
 
-直接双击 `index.html`，或起一个静态服务：
+摄像头功能需要安全上下文（`https` 或 `localhost`），`file://` 打开无法使用摄像头。
 
 ```bash
-python3 -m http.server 8080
-# 打开 http://localhost:8080
+python -m http.server 8080
+# 打开 http://localhost:8080/
 ```
 
-## 实现要点
+## 依赖
 
-- 单文件 `index.html`，CSS 与 JS 全部内联，不使用任何构建工具与第三方库
-- 粒子用预渲染的径向渐变贴图 + `globalCompositeOperation: 'lighter'` 叠加，1600+ 光点也能稳定 60fps
-- 设备像素比上限 2，兼顾高分屏清晰度与性能
-- 适配 `prefers-reduced-motion`，移动端自定义字号与提示布局
-
-## 许可
-
-MIT
+豪华版通过 CDN 加载 three@0.160、@mediapipe/tasks-vision@0.10.3、Google Fonts；音乐为 Web Audio 本地合成，无外链音频。
